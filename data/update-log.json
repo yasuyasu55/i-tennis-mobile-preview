@@ -171,6 +171,60 @@
    "summary": "大会情報が更新されました（9件 → 9件）",
    "records_before": 9,
    "records_after": 9
+  },
+  {
+   "at": "2026-10-20T08:35:26+09:00",
+   "source": "aichi_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（25件 → 25件）",
+   "records_before": 25,
+   "records_after": 25
+  },
+  {
+   "at": "2026-10-20T08:35:26+09:00",
+   "source": "toyohashi_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（22件 → 22件）",
+   "records_before": 22,
+   "records_after": 22
+  },
+  {
+   "at": "2026-10-20T08:35:26+09:00",
+   "source": "hamamatsu_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（5件 → 9件）",
+   "records_before": 5,
+   "records_after": 9
+  },
+  {
+   "at": "2026-10-20T08:35:26+09:00",
+   "source": "toyota_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（8件 → 8件）",
+   "records_before": 8,
+   "records_after": 8
+  },
+  {
+   "at": "2026-10-20T08:35:26+09:00",
+   "source": "anjo_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（16件 → 16件）",
+   "records_before": 16,
+   "records_after": 16
+  },
+  {
+   "at": "2026-10-20T08:35:26+09:00",
+   "source": "kariya_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（9件 → 9件）",
+   "records_before": 9,
+   "records_after": 9
   }
  ]
 }
