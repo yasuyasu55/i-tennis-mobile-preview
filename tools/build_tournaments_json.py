@@ -600,10 +600,15 @@ def build_hamamatsu():
                 rec["notes"].append("要項PDFの会場の表記: %s（表の開催場所: %s）" % (y["venue"], rec["venue"] or "未取得"))
             rec["notes"].append("要項PDFの確認日: %s（要項PDFの文字情報を読み取り。大会の開催日が表の開催予定日と一致）" % (PDF_CONFIRMED_ON or "不明"))
         else:
-            if ev["origin"] == "guidelines" and pdf_state in ("fetch_failed", "fetched_unparsed"):
+            if ev["origin"] == "guidelines" and pdf_state in ("fetch_failed", "fetched_unparsed", "not_attempted"):
                 prev = _find_previous(ev)
                 if prev:
-                    reason = ("要項PDFを取得できなかった（%s）" % detail) if pdf_state == "fetch_failed" else "要項PDFを取得できたが、読み取れなかった（PDFが変更された可能性）"
+                    if pdf_state == "not_attempted":
+                        reason = "取得計画の対象外のため今回は要項PDFを再確認していません（終了済み大会など）。同一大会・同一要項の前回確認値です"
+                    elif pdf_state == "fetch_failed":
+                        reason = "要項PDFを取得できなかった（%s）" % detail
+                    else:
+                        reason = "要項PDFを取得できたが、読み取れなかった（PDFが変更された可能性）"
                     held = _hold_previous_pdf_values(rec, prev, reason)
             if not held:
                 rec["warnings"].append("申込締切・参加資格・参加費は、要項PDFから取得できていません（未取得・要確認）")
