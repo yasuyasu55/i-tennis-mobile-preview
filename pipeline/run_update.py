@@ -51,6 +51,11 @@ FILES = {"tournaments": "tournaments.json", "log": "update-log.json", "state": "
 MAX_EVENTS = 200
 MISS_LIMIT = 3          # 正常取得で3回連続して見つからなければ、現在の一覧から外す
 HISTORY_MONTHS = 12     # 履歴の保持期間
+# 保持方針（release_guard.check_release と一致させる）:
+#   自動公開の第一段階では、公開済みの大会を自動では削除しない。
+#   MISS_LIMIT 回連続で見つからなくなった大会も、現在の一覧に残し「削除保留」と記録するだけにする。
+#   履歴への自動移動は AUTO_HISTORY_MOVE=True にしたときだけ行う（release_guard の削除禁止を同時に見直すこと）。
+AUTO_HISTORY_MOVE = False
 POLICY = "公式サイトの取得は開発側の定期処理だけで行う。アプリは公式サイトへ直接アクセスせず、同梱のJSONだけを読む。"
 
 
@@ -256,7 +261,7 @@ def fetch_and_build(cfg, registry, fetcher, today, now_iso, snap_date, pdf_confi
     return {"ok": True, "out": out}, plan
 
 
-def merge_source(prev_recs, new_recs, state, history, sid, today, events):
+def merge_source(prev_recs, new_recs, state, history, sid, today, events, auto_history_move=AUTO_HISTORY_MOVE):
     """正常取得したときの、前回の一覧との照合。戻り値: 新しい一覧（見つかった大会＋まだ外さない大会）。"""
     previous_by_id = {r["id"]: r for r in prev_recs}
     merged = [preserve_unread_optional_fields(previous_by_id[r["id"]], r)
@@ -270,7 +275,17 @@ def merge_source(prev_recs, new_recs, state, history, sid, today, events):
             continue
         st = state.get(p["id"]) or {"source_id": sid, "first_seen_at": p.get("source_snapshot_date"), "last_seen_at": p.get("source_snapshot_date"), "missed_runs": 0}
         st["missed_runs"] = int(st.get("missed_runs", 0)) + 1
-        if st["missed_runs"] >= MISS_LIMIT:
+        if st["missed_runs"] >= MISS_LIMIT and not auto_history_move:
+            # 自動削除しない方針: 一覧に残したまま「削除保留」を記録する（missed_runs は上限未満に保つ）
+            st["missed_runs"] = MISS_LIMIT - 1
+            if not st.get("removal_pending"):
+                st["removal_pending"] = True
+                st["pending_since"] = today
+                events.append({"event": "removal_pending", "source": sid, "stage": None, "records_before": len(prev_recs), "records_after": None,
+                               "summary": "「%s」が%d回連続で見つかりません。自動では削除せず、一覧に残して確認待ちにしました" % (p.get("title"), MISS_LIMIT)})
+            merged.append(p)
+            state[p["id"]] = st
+        elif st["missed_runs"] >= MISS_LIMIT:
             history.append({"id": p["id"], "source_id": sid, "title": p.get("title"), "removed_at": today, "last_seen_at": st.get("last_seen_at"),
                             "missed_runs": st["missed_runs"], "reason": "正常取得で%d回連続して見つからなかった" % MISS_LIMIT, "record": p})
             state.pop(p["id"], None)
@@ -282,7 +297,7 @@ def merge_source(prev_recs, new_recs, state, history, sid, today, events):
     return merged
 
 
-def run(registry, prev_data, prev_log, fetcher, now, only=None, snapshot_overrides=None, pdf_to_text=pdftext.pdf_to_text, prev_state=None, prev_history=None):
+def run(registry, prev_data, prev_log, fetcher, now, only=None, snapshot_overrides=None, pdf_to_text=pdftext.pdf_to_text, prev_state=None, prev_history=None, auto_history_move=AUTO_HISTORY_MOVE):
     now = now.astimezone(JST)
     today, now_iso = now.date().isoformat(), now.isoformat(timespec="seconds")
     snapshot_overrides = snapshot_overrides or {}
@@ -322,7 +337,7 @@ def run(registry, prev_data, prev_log, fetcher, now, only=None, snapshot_overrid
             snap_state, snap_hist = json.loads(json.dumps(state)), json.loads(json.dumps(history))
             try:
                 out = res["out"]
-                merged = merge_source(pr, out["records"], state, history, sid, today, ev_here)
+                merged = merge_source(pr, out["records"], state, history, sid, today, ev_here, auto_history_move)
                 if pr and records_equal(merged, pr) and not ev_here:
                     parts[key] = {"records": pr, "meta": pm}          # 内容が同じ: 前回データを保持（取得日だけの更新はしない）
                     as_of, changed = pu.get("data_as_of") or pm["snapshot_date"], False
@@ -343,6 +358,7 @@ def run(registry, prev_data, prev_log, fetcher, now, only=None, snapshot_overrid
                                    "records_before": len(pr), "records_after": len(parts[key]["records"])})
                 upd[sid] = {"status": "ok", "data_as_of": as_of, "consecutive_failures": 0, "last_failure": pu.get("last_failure")}
                 results[key] = {"status": "ok", "changed": changed, "records": len(parts[key]["records"]), "removed": len([e for e in ev_here if e["event"] == "removed"]),
+                                "removal_pending": len([e for e in ev_here if e["event"] == "removal_pending"]),
                                 "notes": (plan.notes if plan else []) + out["warnings"], "stats": (plan.stats if plan else {}), "detail": (out.get("raw") or {}).get("pdf_summary")}
                 continue
             except Exception as e:     # 照合処理の予期しない例外も、その情報源だけの失敗として扱う（状態は変えない）
@@ -366,7 +382,7 @@ def run(registry, prev_data, prev_log, fetcher, now, only=None, snapshot_overrid
     history = [h for h in history if h.get("removed_at", "") >= cutoff]       # 12か月より古い履歴は削除
     live_ids = {t["id"] for t in data["tournaments"]}
     state = {k: v for k, v in state.items() if k in live_ids}                 # 一覧にない大会の状態は持たない
-    state_doc = {"schema_version": 1, "miss_limit": MISS_LIMIT, "entries": state}
+    state_doc = {"schema_version": 1, "miss_limit": MISS_LIMIT, "auto_history_move": bool(auto_history_move), "entries": state}
     history_doc = {"schema_version": 1, "retention_months": HISTORY_MONTHS, "entries": history}
     errs = validate.validate(data) + validate.validate_state(state_doc, data) + validate.validate_history(history_doc)
     log = {"schema_version": 1, "events": ((prev_log or {}).get("events") or []) + events}
@@ -403,6 +419,9 @@ def _summary_md(s):
     removed = [e for e in s["events"] if e["event"] == "removed"]
     if removed:
         lines += ["", "**一覧から外した大会（3回連続で見つからなかった）**"] + ["- " + e["summary"] for e in removed]
+    pending = [e for e in s["events"] if e["event"] == "removal_pending"]
+    if pending:
+        lines += ["", "**削除保留（自動では削除しない。一覧に残しています）**"] + ["- " + e["summary"] for e in pending]
     lines += ["", "リクエスト数: %d（robots.txt を含む）" % s["requests"]]
     if s.get("migrated_legacy_ids"):
         lines += ["", "旧形式（並び順）の大会IDを、安定IDへ移行して処理しました。"]

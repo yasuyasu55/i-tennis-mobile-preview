@@ -20,7 +20,7 @@ EVENT_TYPES = {"シングルス", "ダブルス", "ミックス", "団体戦"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}(/\d{4}-\d{2}-\d{2})?$")
 ISO_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ID_RE = re.compile(r"^((aichi|gamagori|toyokawa|hamamatsu|okazaki|toyota|anjo|kariya|nagoya)-\d{4}-[0-9a-f]{8}|toyohashi-\d+)$")
-EVENT_KINDS = ("failed", "recovered", "data_changed", "removed")
+EVENT_KINDS = ("failed", "recovered", "data_changed", "removed", "removal_pending")
 FORBIDDEN = ["誰でも" + "参加可能"]   # 断定表現は使わない（TTA-MOBILE-012-R1）
 
 
@@ -154,6 +154,11 @@ def validate_state(state_doc, data):
                 errs.append("tournament-state[%s].%s が日付ではありません" % (k, f))
         if not isinstance(v.get("missed_runs"), int) or not 0 <= v["missed_runs"] < state_doc.get("miss_limit", 3):
             errs.append("tournament-state[%s].missed_runs が不正です（0〜%d）" % (k, state_doc.get("miss_limit", 3) - 1))
+        if "removal_pending" in v:
+            if v["removal_pending"] is not True or not ISO_RE.match(str(v.get("pending_since") or "")):
+                errs.append("tournament-state[%s].removal_pending/pending_since が不正です" % k)
+            if state_doc.get("auto_history_move"):
+                errs.append("tournament-state[%s]: 自動移動が有効なのに削除保留が残っています" % k)
     return errs
 
 
