@@ -202,7 +202,7 @@ main{padding:12px;max-width:720px;margin:auto}
 
 <header>
   <h1>🎾 I-Tennis Mobile</h1>
-  <p style="margin:2px 0 0;font-size:0.6875rem;color:#a9d3b8">Ver.0.8.15</p>
+  <p style="margin:2px 0 0;font-size:0.6875rem;color:#a9d3b8">Ver.0.8.16</p>
   <p id="updated">読み込み中...</p>
 </header>
 
@@ -791,6 +791,7 @@ function tDefaultState(){
     exclJunior: false,
     exclSenior: false,
     exclFinished: false,
+    exclDeadline: false,
     exclUndated: false
   };
 }
@@ -818,6 +819,7 @@ function tLoadSearchPreferences(data){
   st.exclJunior = saved.exclJunior === true;
   st.exclSenior = saved.exclSenior === true;
   st.exclFinished = saved.exclFinished === true;
+  st.exclDeadline = saved.exclDeadline === true;
   st.exclUndated = saved.exclUndated === true;
   return st;
 }
@@ -826,7 +828,7 @@ function tSaveSearchPreferences(st){
     version: 1, period: st.period, start: st.start, end: st.end,
     areas: st.areas, groups: st.groups, types: st.types, keyword: st.keyword,
     exclJunior: !!st.exclJunior, exclSenior: !!st.exclSenior,
-    exclFinished: !!st.exclFinished, exclUndated: !!st.exclUndated
+    exclDeadline: !!st.exclDeadline, exclFinished: !!st.exclFinished, exclUndated: !!st.exclUndated
   };
   try { localStorage.setItem(SEARCH_PREFERENCES_KEY, JSON.stringify(value)); return true; }
   catch (e) { return false; }
@@ -1025,7 +1027,7 @@ function tMatchReason(vm){
   return parts.length ? '該当理由：' + parts.join('・') : '';
 }
 // 戻り値: 'ok'、または表示しない理由。非表示の件数は、この順で最初に当てはまる理由で、重複なく数える
-//   area / type / keyword / audience（利用者が選んだ条件）→ excl-junior / excl-undated / excl-finished（利用者が「除外する」を選んだ条件）
+//   area / type / keyword / audience（利用者が選んだ条件）→ excl-junior / excl-senior / excl-deadline / excl-undated / excl-finished（利用者が「除外する」を選んだ条件）
 //   → period-unknown（期間を指定したが、日付未取得で期間判定できない）/ period（期間外）
 function tReason(vm, range, terms){
   if (!tAreaOk(vm)) { return 'area'; }
@@ -1034,6 +1036,7 @@ function tReason(vm, range, terms){
   if (!tAudienceMatches(vm)) { return 'audience'; }
   if (tState.exclJunior && tIsJuniorOnly(vm)) { return 'excl-junior'; }
   if (tState.exclSenior && tIsSeniorOnly(vm)) { return 'excl-senior'; }
+  if (tState.exclDeadline && tDeadlineClosed(vm.t)) { return 'excl-deadline'; }
   var active = !!(range.start || range.end);
   if (vm.group === 'undated') {
     if (tState.exclUndated) { return 'excl-undated'; }
@@ -1066,12 +1069,21 @@ function tFormatDeadline(t){
   return '未取得';
 }
 // 申込締切の状態（閲覧時の現在日時で判定。固定の日付ではない）
-function tDeadlineStatus(d, time){
-  var now = new Date();
-  var end = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59);
+// カードの締切表示と除外条件で同じ判定を使う。日付が不明なら除外しない。
+function tDeadlineEnd(d, time){
+  var end = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59, 999);
   var m = /^(\d{1,2}):(\d{2})$/.exec(tText(time));
-  if (m) { end = new Date(d.getFullYear(), d.getMonth(), d.getDate(), parseInt(m[1], 10), parseInt(m[2], 10), 0); }
-  if (now.getTime() > end.getTime()) { return '<span class="t-sub t-dl closed">申込締切は終了しています</span>'; }
+  if (m && parseInt(m[1], 10) < 24 && parseInt(m[2], 10) < 60) {
+    end = new Date(d.getFullYear(), d.getMonth(), d.getDate(), parseInt(m[1], 10), parseInt(m[2], 10), 0);
+  }
+  return end;
+}
+function tDeadlineClosed(t, now){
+  var d = tParseIsoDate(t.deadline_date);
+  return !!(d && (now || new Date()).getTime() > tDeadlineEnd(d, t.deadline_time).getTime());
+}
+function tDeadlineStatus(d, time){
+  if (new Date().getTime() > tDeadlineEnd(d, time).getTime()) { return '<span class="t-sub t-dl closed">申込締切は終了しています</span>'; }
   var today = tTodayStart();
   var days = Math.round((d.getTime() - today.getTime()) / 86400000);
   return '<span class="t-sub t-dl open">' + (days <= 0 ? '本日が申込締切です' : '締切まであと' + days + '日') + '</span>';
@@ -1202,7 +1214,7 @@ function tPanelHtml(data){
   html += '<div class="t-fnote">全期間・期間を指定（日付が空欄）は、期間で絞り込みません。期間を指定すると、日付未取得の大会は期間判定ができないため除かれます（その件数を表示します）。</div></div>';
   html += '<div class="t-fgroup"><div class="t-flabel">対象者（未選択＝すべて。ジュニア・学生系も含む）</div>' + tChecks('group', T_GROUPS) + '</div>';
   html += '<div class="t-fgroup"><div class="t-flabel">種目（未選択＝すべて。種目不明も含む）</div>' + tChecks('type', T_TYPES) + '</div>';
-  html += '<div class="t-fgroup"><div class="t-flabel">除外する条件（ONにしたものだけ除外。初回はすべてOFF）</div><div class="t-checks"><label class="t-chk"><input type="checkbox" id="tExclJunior"> ジュニア・学生系を除外</label><label class="t-chk"><input type="checkbox" id="tExclSenior"> シニア系を除外</label><label class="t-chk"><input type="checkbox" id="tExclFinished"> 終了済みを除外</label><label class="t-chk"><input type="checkbox" id="tExclUndated"> 日付未取得を除外</label></div><div class="t-fnote">「シニア系」は分類でシニアと明記された大会のみです。ベテラン・壮年は除外しません。</div></div>';
+  html += '<div class="t-fgroup"><div class="t-flabel">除外する条件（ONにしたものだけ除外。初回はすべてOFF）</div><div class="t-checks"><label class="t-chk"><input type="checkbox" id="tExclJunior"> ジュニア・学生系を除外</label><label class="t-chk"><input type="checkbox" id="tExclSenior"> シニア系を除外</label><label class="t-chk"><input type="checkbox" id="tExclFinished"> 終了済みを除外</label><label class="t-chk"><input type="checkbox" id="tExclDeadline"> 申込締切済みを除外</label><label class="t-chk"><input type="checkbox" id="tExclUndated"> 日付未取得を除外</label></div><div class="t-fnote">「シニア系」は分類でシニアと明記された大会のみです。ベテラン・壮年は除外しません。<br>「申込締切済み」は締切日・時刻が過ぎた大会です。時刻不明は締切日いっぱいまで表示し、締切日不明の大会は除外しません。</div></div>';
   html += '<div class="t-footer"><div class="t-conflict" id="tConflict" role="alert" hidden>対象者でジュニア・学生系が選択されています。「ジュニア・学生系を除外」を解除してください。</div>';
   html += '<div class="t-dirty" id="tDirty" role="status" hidden>条件を変更しました。下の「この条件で検索」を押すと、検索結果に反映されます。</div>';
   html += '<div class="t-footer-actions"><button type="button" class="t-btn" id="tReset">条件をリセット</button><button type="button" class="t-btn" id="tSaveSearch">検索条件を保存</button></div>';
@@ -1251,6 +1263,7 @@ function tSyncPanel(){
   document.getElementById('tExclJunior').checked = !!tState.exclJunior;
   document.getElementById('tExclSenior').checked = !!tState.exclSenior;
   document.getElementById('tExclFinished').checked = !!tState.exclFinished;
+  document.getElementById('tExclDeadline').checked = !!tState.exclDeadline;
   document.getElementById('tExclUndated').checked = !!tState.exclUndated;
   tSyncBoxes(function(kind, v){ return (kind === 'area') ? !!tState.areas[v] : (kind === 'group' ? !!tState.groups[v] : !!tState.types[v]); });
   tMarkDirty();
@@ -1281,6 +1294,7 @@ function tReadPanel(){
   st.exclJunior = document.getElementById('tExclJunior').checked;
   st.exclSenior = document.getElementById('tExclSenior').checked;
   st.exclFinished = document.getElementById('tExclFinished').checked;
+  st.exclDeadline = document.getElementById('tExclDeadline').checked;
   st.exclUndated = document.getElementById('tExclUndated').checked;
   var boxes = document.getElementById('tFilters').querySelectorAll('input.tChk');
   for (var i = 0; i < boxes.length; i++) {
@@ -1294,7 +1308,7 @@ function tReadPanel(){
 // 条件の同一性の判定用（期間のプリセットの開始日・終了日は、日付が変わっても同じ条件として扱う）
 function tSig(st){
   var sel = function(map){ var o = []; for (var k in map) { if (map.hasOwnProperty(k) && map[k]) { o.push(k); } } return o.sort().join(','); };
-  return [st.period, st.period === 'custom' ? st.start + '~' + st.end : '', sel(st.areas), sel(st.groups), sel(st.types), st.keyword, st.exclJunior ? 1 : 0, st.exclSenior ? 1 : 0, st.exclFinished ? 1 : 0, st.exclUndated ? 1 : 0].join('|');
+  return [st.period, st.period === 'custom' ? st.start + '~' + st.end : '', sel(st.areas), sel(st.groups), sel(st.types), st.keyword, st.exclJunior ? 1 : 0, st.exclSenior ? 1 : 0, st.exclDeadline ? 1 : 0, st.exclFinished ? 1 : 0, st.exclUndated ? 1 : 0].join('|');
 }
 var tSavedSearchSig = null;
 function tSetSaveButtonSaved(isSaved){
@@ -1370,7 +1384,7 @@ function tBindPanel(){
     // Enterで検索（日本語入力の変換確定のEnterでは検索しない）
     if ((ev.key === 'Enter' || ev.keyCode === 13) && !ev.isComposing && ev.keyCode !== 229) { ev.preventDefault(); tRunSearch(); }
   });
-  ['tExclJunior', 'tExclSenior', 'tExclFinished', 'tExclUndated'].forEach(function(id){ document.getElementById(id).addEventListener('change', tMarkDirty); });
+  ['tExclJunior', 'tExclSenior', 'tExclFinished', 'tExclDeadline', 'tExclUndated'].forEach(function(id){ document.getElementById(id).addEventListener('change', tMarkDirty); });
   var boxes = el.querySelectorAll('input.tChk');
   for (var i = 0; i < boxes.length; i++) {
     boxes[i].addEventListener('change', function(){ tSyncBoxes(null); tMarkDirty(); });
@@ -1418,6 +1432,7 @@ function tConditionText(){
   if (tState.exclJunior) { ex.push('ジュニア・学生系'); }
   if (tState.exclSenior) { ex.push('シニア系'); }
   if (tState.exclFinished) { ex.push('終了済み'); }
+  if (tState.exclDeadline) { ex.push('申込締切済み'); }
   if (tState.exclUndated) { ex.push('日付未取得'); }
   if (ex.length) { parts.push('除外：' + ex.join(' ／ ')); }
   return parts.length ? parts.join(' ／ ') : 'すべての大会';
@@ -1482,7 +1497,7 @@ function tRenderResults(){
   for (var i = 0; i < list.length; i++) { if (list[i] && typeof list[i] === 'object') { views.push(tBuildView(list[i], i, today)); } }
 
   var shown = { upcoming: [], undated: [], finished: [] };
-  var hidden = { periodUnknown: 0, exclJunior: 0, exclSenior: 0, exclFinished: 0, exclUndated: 0 };
+  var hidden = { periodUnknown: 0, exclJunior: 0, exclSenior: 0, exclFinished: 0, exclDeadline: 0, exclUndated: 0 };
   var shownCount = 0;
   var periodActive = !!(range.start || range.end);
   for (var j = 0; j < views.length; j++) {
@@ -1493,6 +1508,7 @@ function tRenderResults(){
     else if (reason === 'excl-junior') { hidden.exclJunior++; }
     else if (reason === 'excl-senior') { hidden.exclSenior++; }
     else if (reason === 'excl-finished') { hidden.exclFinished++; }
+    else if (reason === 'excl-deadline') { hidden.exclDeadline++; }
     else if (reason === 'excl-undated') { hidden.exclUndated++; }
   }
   shown.upcoming.sort(function(a, b){ return (a.sortKey - b.sortKey) || (a.index - b.index); });
@@ -1508,6 +1524,7 @@ function tRenderResults(){
   if (tState.exclJunior) { ex.push('ジュニア・学生系 ' + hidden.exclJunior + '件'); }
   if (tState.exclSenior) { ex.push('シニア系 ' + hidden.exclSenior + '件'); }
   if (tState.exclFinished) { ex.push('終了済み ' + hidden.exclFinished + '件'); }
+  if (tState.exclDeadline) { ex.push('申込締切済み ' + hidden.exclDeadline + '件'); }
   if (tState.exclUndated) { ex.push('日付未取得 ' + hidden.exclUndated + '件'); }
   if (ex.length) { hiddenHtml += '<span id="tExcluded">除外した大会：' + esc(ex.join(' ／ ')) + '</span><br>'; }
   if (rangeBad) { hiddenHtml += '開始日が終了日より後になっています。期間を見直してください。<br>'; }
@@ -1584,7 +1601,7 @@ function showTournamentLoading(){
 
 // 大会データのURLには、アプリの版を付ける（画面と大会データの版を一致させる）。
 // 旧版のService Workerは、保存済みの旧データを返すことがあるため、新しいService Workerが有効になった時に、1回だけ静かに再取得する（再読み込みはしない）
-var APP_DATA_VERSION = '0.8.15';
+var APP_DATA_VERSION = '0.8.16';
 var tDataRefreshed = false;
 function loadTournamentData(silent){
   if (!silent) { showTournamentLoading(); }
@@ -1641,4 +1658,5 @@ loadTournamentData();
 </script>
 </body>
 </html>
+
 
