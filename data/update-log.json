@@ -468,6 +468,159 @@
    "summary": "大会情報が更新されました（16件 → 16件）",
    "records_before": 16,
    "records_after": 16
+  },
+  {
+   "at": "2026-12-28T07:14:37+09:00",
+   "source": "aichi_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（28件 → 28件）",
+   "records_before": 28,
+   "records_after": 28
+  },
+  {
+   "event": "removal_pending",
+   "source": "aichi_tennis_association",
+   "stage": null,
+   "records_before": 28,
+   "records_after": 28,
+   "summary": "「愛知県ジュニア新人大会」が3回連続で見つかりません。自動では削除せず、一覧に残して確認待ちにしました",
+   "at": "2026-12-28T07:14:37+09:00"
+  },
+  {
+   "event": "removal_pending",
+   "source": "aichi_tennis_association",
+   "stage": null,
+   "records_before": 28,
+   "records_after": 28,
+   "summary": "「第54回ダンロップ杯愛知県教職員テニス大会」が3回連続で見つかりません。自動では削除せず、一覧に残して確認待ちにしました",
+   "at": "2026-12-28T07:14:37+09:00"
+  },
+  {
+   "event": "removal_pending",
+   "source": "aichi_tennis_association",
+   "stage": null,
+   "records_before": 28,
+   "records_after": 28,
+   "summary": "「第66回全国実業団対抗テニス大会(ビジネスパル)県予選」が3回連続で見つかりません。自動では削除せず、一覧に残して確認待ちにしました",
+   "at": "2026-12-28T07:14:37+09:00"
+  },
+  {
+   "at": "2026-12-28T07:14:37+09:00",
+   "source": "toyohashi_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（26件 → 26件）",
+   "records_before": 26,
+   "records_after": 26
+  },
+  {
+   "event": "removal_pending",
+   "source": "toyohashi_tennis_association",
+   "stage": null,
+   "records_before": 26,
+   "records_after": 26,
+   "summary": "「2025-11_お楽しみ団体戦要項/ドロー」が3回連続で見つかりません。自動では削除せず、一覧に残して確認待ちにしました",
+   "at": "2026-12-28T07:14:37+09:00"
+  },
+  {
+   "event": "removal_pending",
+   "source": "toyohashi_tennis_association",
+   "stage": null,
+   "records_before": 26,
+   "records_after": 26,
+   "summary": "「2026_豊橋オープン選手権大会（シングルス_壮年）大会要項」が3回連続で見つかりません。自動では削除せず、一覧に残して確認待ちにしました",
+   "at": "2026-12-28T07:14:37+09:00"
+  },
+  {
+   "event": "removal_pending",
+   "source": "toyohashi_tennis_association",
+   "stage": null,
+   "records_before": 26,
+   "records_after": 26,
+   "summary": "「2025_豊橋ダブルストーナメント（ミックス）大会要項」が3回連続で見つかりません。自動では削除せず、一覧に残して確認待ちにしました",
+   "at": "2026-12-28T07:14:37+09:00"
+  },
+  {
+   "event": "removal_pending",
+   "source": "toyohashi_tennis_association",
+   "stage": null,
+   "records_before": 26,
+   "records_after": 26,
+   "summary": "「2026_豊橋オープン選手権大会（シングルス_一般）大会要項」が3回連続で見つかりません。自動では削除せず、一覧に残して確認待ちにしました",
+   "at": "2026-12-28T07:14:37+09:00"
+  },
+  {
+   "at": "2026-12-28T07:14:37+09:00",
+   "source": "toyokawa_tennis_association",
+   "event": "failed",
+   "stage": "parse",
+   "summary": "豊川: 大会の見出しが1件も見つかりません（ページの構造が変わった可能性）",
+   "records_before": 9,
+   "records_after": 9
+  },
+  {
+   "at": "2026-12-28T07:14:37+09:00",
+   "source": "hamamatsu_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（11件 → 11件）",
+   "records_before": 11,
+   "records_after": 11
+  },
+  {
+   "event": "removal_pending",
+   "source": "hamamatsu_tennis_association",
+   "stage": null,
+   "records_before": 11,
+   "records_after": 11,
+   "summary": "「第80回浜松市スポーツ際 一般ダブルスの部(9/20),混合ダブルスの部(10/11)」が3回連続で見つかりません。自動では削除せず、一覧に残して確認待ちにしました",
+   "at": "2026-12-28T07:14:37+09:00"
+  },
+  {
+   "event": "removal_pending",
+   "source": "hamamatsu_tennis_association",
+   "stage": null,
+   "records_before": 11,
+   "records_after": 11,
+   "summary": "「第80回浜松市スポーツ際 団体の部」が3回連続で見つかりません。自動では削除せず、一覧に残して確認待ちにしました",
+   "at": "2026-12-28T07:14:37+09:00"
+  },
+  {
+   "at": "2026-12-28T07:14:37+09:00",
+   "source": "toyota_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（8件 → 8件）",
+   "records_before": 8,
+   "records_after": 8
+  },
+  {
+   "at": "2026-12-28T07:14:37+09:00",
+   "source": "anjo_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（16件 → 16件）",
+   "records_before": 16,
+   "records_after": 16
+  },
+  {
+   "at": "2026-12-28T07:14:37+09:00",
+   "source": "nagoya_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（3件 → 3件）",
+   "records_before": 3,
+   "records_after": 3
+  },
+  {
+   "event": "removal_pending",
+   "source": "nagoya_tennis_association",
+   "stage": null,
+   "records_before": 3,
+   "records_after": 3,
+   "summary": "「名古屋テニス協会 団体戦（5月）」が3回連続で見つかりません。自動では削除せず、一覧に残して確認待ちにしました",
+   "at": "2026-12-28T07:14:37+09:00"
   }
  ]
 }

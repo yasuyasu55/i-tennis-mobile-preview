@@ -9,7 +9,7 @@
    "coverage": "supported",
    "coverage_label": "対応済み",
    "coverage_note": "2026年度競技日程の表（25件）。要項PDFの本文は解析していません",
-   "snapshot_date": "2026-12-27",
+   "snapshot_date": "2026-12-28",
    "snapshot_note": "保存HTMLの受領日（ページ内に更新日の記載なし）",
    "record_count": 28,
    "files": [
@@ -28,29 +28,29 @@
    "coverage": "partial",
    "coverage_label": "部分対応",
    "coverage_note": "大会要項の一覧（全8ページのうち2ページ・20件）。開催日・会場・申込締切は一覧に無く未取得（日付未取得として表示）。要項PDFの本文は解析していません",
-   "snapshot_date": "2026-12-27",
+   "snapshot_date": "2026-12-28",
    "snapshot_note": "保存HTMLの受領日（ページ内に更新日の記載なし）",
    "record_count": 26,
    "files": [
     {
      "file": "toyohashi_guideline_4573.html",
-     "sha256": "c2646fa4525555d44df7166a1b348b44aec520b29edb9b32a2360a819020b4bd"
+     "sha256": "21d54151a3d24a886c6bd68b8f9f4c2c9cef135db9d814493946789f48bba013"
     },
     {
      "file": "toyohashi_guideline_4575.html",
-     "sha256": "347e537ea2c5af8974e1e30850b7950164248c0e6b72ad928379707288115386"
+     "sha256": "9cefa79c191ae8b7b32937f09169b03064af7af743147777a211304db4eff581"
     },
     {
      "file": "toyohashi_guideline_4579.html",
-     "sha256": "2592a4b7c0c316435c4dbcb8fd99c0da24735752ec4108dc48c84a93254c480e"
+     "sha256": "9fadbac314e892186e32e5f726ad5fe202bface247c720b65295112edcfa3a8b"
     },
     {
      "file": "toyohashi_guidelines_list.html",
-     "sha256": "c81119bd6705dfa75102ad2a7b6d20fc5ce809caf9e5309f21610cea55dd9aef"
+     "sha256": "b75eb45de62a5fec4077e3a0fb95789bda7f8335cbe02587e55ec1a6fc06ea9a"
     },
     {
      "file": "toyohashi_guidelines_list_page2.html",
-     "sha256": "bdc3cd0b667055fd6d7dacd256ff0f67e3cc8631820099565d6a1cff419efabb"
+     "sha256": "7113b597c150572dfc0900824c836b2908f6ce542857ffd6769b43aa663f7e3e"
     }
    ],
    "parser": "TTA-MOBILE-007（承認済み・無改変）"
@@ -118,8 +118,8 @@
    "coverage": "partial",
    "coverage_label": "部分対応",
    "coverage_note": "「大会情報」ページの大会要項・仮ドローの表（4件）。要項PDFの読み取りができた大会は、申込締切・参加資格・参加費を取得（0件）。年間の事業予定（画像・PDF）・ジュニア大会・終了済みの大会結果（表71件）は取り込んでいません",
-   "snapshot_date": "2026-12-27",
-   "snapshot_note": "公式ページ・要項PDFを、通常のHTTP取得で自動取得（取得日: 2026-12-27。ページ内に更新日の記載なし）。要項PDF 3件: 取得・解析成功 0件／費用・種目別締切を補足 0件／取得成功・解析未取得 2件／取得失敗 0件。前回成功値を保持している大会: 1件",
+   "snapshot_date": "2026-12-28",
+   "snapshot_note": "公式ページ・要項PDFを、通常のHTTP取得で自動取得（取得日: 2026-12-28。ページ内に更新日の記載なし）。要項PDF 3件: 取得・解析成功 0件／費用・種目別締切を補足 0件／取得成功・解析未取得 2件／取得失敗 0件。前回成功値を保持している大会: 1件",
    "record_count": 11,
    "files": [
     {
@@ -152,7 +152,7 @@
     }
    ],
    "parser": "TTA-MOBILE-021（新規）",
-   "pdf_confirmed_on": "2026-12-27",
+   "pdf_confirmed_on": "2026-12-28",
    "acquisition": "automatic_http_partial"
   },
   {
@@ -198,7 +198,7 @@
    "coverage": "partial",
    "coverage_label": "部分対応",
    "coverage_note": "2026年度の番号付き大会一覧8件。開催日・申込期間・要項と申込の実リンクを取得。公開済みの今後の要項から会場・費用・資格条件を補足。練習会・通年チーム戦・ジュニア別ページは対象外",
-   "snapshot_date": "2026-12-27",
+   "snapshot_date": "2026-12-28",
    "snapshot_note": "公式の年度別大会一覧を自動取得。公開済みの今後の要項PDFから会場・費用・資格条件・締切を補足（1件）。矛盾する日時は要確認として表示",
    "record_count": 8,
    "files": [
@@ -212,12 +212,12 @@
     },
     {
      "file": "toyota_tournament.html",
-     "sha256": "a8dfd8f91928ae9cc62de5dafc40fa60d4b7fa67e1fe1e9a3d821c484a7ec310"
+     "sha256": "6175daea020f47ec796052f21efda67b8781fbc6edd5bcdcf101ae5c75005573"
     }
    ],
    "parser": "豊田年度別大会一覧 parser v0.1",
    "acquisition": "automatic_http",
-   "pdf_confirmed_on": "2026-12-27"
+   "pdf_confirmed_on": "2026-12-28"
   },
   {
    "id": "anjo_tennis_association",
@@ -227,7 +227,7 @@
    "coverage": "partial",
    "coverage_label": "部分対応",
    "coverage_note": "2026年度の公式大会表16件。開催日・予備日・種目・一覧の参加資格・実際の要項リンクを取得。公開済みの今後の要項から会場・費用・締切・資格条件を補足。西三河マスターズは対象外",
-   "snapshot_date": "2026-12-27",
+   "snapshot_date": "2026-12-28",
    "snapshot_note": "公式の年度別大会一覧を自動取得。公開済みの今後の要項PDFから会場・費用・資格条件・締切を補足（1件）。矛盾する日時は要確認として表示",
    "record_count": 16,
    "files": [
@@ -246,7 +246,7 @@
    ],
    "parser": "安城年度別大会表 parser v0.1",
    "acquisition": "automatic_http",
-   "pdf_confirmed_on": "2026-12-27"
+   "pdf_confirmed_on": "2026-12-28"
   },
   {
    "id": "kariya_tennis_association",
@@ -277,13 +277,13 @@
    "coverage": "partial",
    "coverage_label": "部分対応",
    "coverage_note": "2026年度の公式開催予定と掲載中の大会案内、計2件（詳細案内1件）。結果ギャラリー・練習会は対象外。名古屋市内すべての大会を網羅するものではありません",
-   "snapshot_date": "2026-12-27",
+   "snapshot_date": "2026-12-28",
    "snapshot_note": "公式の開催予定とページ内大会案内を自動取得。開催年は明記されたものだけを採用。未掲載の詳細は推測しません",
    "record_count": 3,
    "files": [
     {
      "file": "nagoya_tournament.html",
-     "sha256": "832bd331318e2aed28db816b091cd0ea3e3c25926c5c9004687b44773d71ad83"
+     "sha256": "bf085a8e89297098dcac09d0e89e3f6a8b26b207fd9120fae7885bbb552dccbb"
     }
    ],
    "parser": "名古屋公式開催予定・HTML大会案内 parser v0.1",
@@ -389,7 +389,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-60d862bf",
@@ -450,7 +450,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-dee3b848",
@@ -515,7 +515,7 @@
     "「予」の表記を含むため、意味を確定せず正規化していません（原文のみ保持）"
    ],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-39868076",
@@ -576,7 +576,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-9dd8b147",
@@ -637,7 +637,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-9fa77182",
@@ -698,7 +698,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-0db7c0a8",
@@ -789,7 +789,7 @@
    "notes": [
     "曜日の検算: 原文の「28(水)」は2026年7月28日の曜日（火）と一致しません。日付の数字は原文どおり保持しています。要項で確認してください。"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-4e3e1d33",
@@ -850,7 +850,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-d034dc54",
@@ -911,7 +911,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-1f7bbc4d",
@@ -983,7 +983,7 @@
     "「予」の表記を含むため、意味を確定せず正規化していません（原文のみ保持）"
    ],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-e5ae8264",
@@ -1044,7 +1044,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-00d82b12",
@@ -1105,7 +1105,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-7cb7db86",
@@ -1185,7 +1185,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-49b21ea4",
@@ -1260,7 +1260,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-ee7c51ba",
@@ -1321,7 +1321,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-e2a9246f",
@@ -1382,7 +1382,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-e1220178",
@@ -1450,7 +1450,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-3bb5bb69",
@@ -1525,7 +1525,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-e77453b4",
@@ -1621,7 +1621,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-540cf2ff",
@@ -1682,7 +1682,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-35eb4658",
@@ -1743,7 +1743,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-8e919914",
@@ -1811,7 +1811,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-f87139e0",
@@ -1872,7 +1872,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-99167c2d",
@@ -1952,7 +1952,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-09cc0aca",
@@ -2013,7 +2013,7 @@
    ],
    "warnings": [],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "aichi-2026-9351f55b",
@@ -2308,7 +2308,7 @@
     "開催日・会場・申込締切は一覧ページに記載がなく未取得（要項PDFの本文は解析していません）。投稿の表示日は開催日として使っていません"
    ],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4573",
@@ -2382,7 +2382,7 @@
     "開催日・会場・申込締切は一覧ページに記載がなく未取得（要項PDFの本文は解析していません）。投稿の表示日は開催日として使っていません"
    ],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4579",
@@ -2448,7 +2448,7 @@
     "開催日・会場・申込締切は一覧ページに記載がなく未取得（要項PDFの本文は解析していません）。投稿の表示日は開催日として使っていません"
    ],
    "notes": [],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4486",
@@ -2516,7 +2516,7 @@
    "notes": [
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4396",
@@ -2585,7 +2585,7 @@
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）",
     "今回未取得のため前回値を保持: entry_url, guideline_url"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4385",
@@ -2654,7 +2654,7 @@
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）",
     "今回未取得のため前回値を保持: entry_url, guideline_url"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4446",
@@ -2723,7 +2723,7 @@
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）",
     "今回未取得のため前回値を保持: entry_url, guideline_url"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4327",
@@ -2791,7 +2791,7 @@
    "notes": [
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4299",
@@ -2867,7 +2867,7 @@
    "notes": [
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4228",
@@ -2935,7 +2935,7 @@
    "notes": [
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4394",
@@ -3004,7 +3004,7 @@
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）",
     "今回未取得のため前回値を保持: entry_url, guideline_url"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4175",
@@ -3072,7 +3072,7 @@
    "notes": [
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4383",
@@ -3140,7 +3140,7 @@
    "notes": [
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4080",
@@ -3208,7 +3208,7 @@
    "notes": [
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4065",
@@ -3276,7 +3276,7 @@
    "notes": [
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-3999",
@@ -3344,7 +3344,7 @@
    "notes": [
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-3995",
@@ -3412,7 +3412,7 @@
    "notes": [
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4201",
@@ -3480,7 +3480,7 @@
    "notes": [
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-4444",
@@ -3549,7 +3549,7 @@
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）",
     "今回未取得のため前回値を保持: entry_url, guideline_url"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-3903",
@@ -3617,7 +3617,7 @@
    "notes": [
     "この大会の要項PDF・申込フォームのURLは、投稿ページ（公式情報URL）で確認してください（投稿ページの本文は今回取得していません）"
    ],
-   "source_snapshot_date": "2026-12-27"
+   "source_snapshot_date": "2026-12-28"
   },
   {
    "id": "toyohashi-3875",
@@ -5586,13 +5586,13 @@
     "申込締切・参加資格・参加費・申込先は、今回は要項PDFを取得・解析できなかったため、前回成功した値を保持しています（最新ではない可能性があります。公式の要項で確認してください）"
    ],
    "notes": [
-    "自動取得（通常のHTTP取得）: このツールが公式ページ（https://www.h-ta.jp/tournament.html）を取得して解析しました（取得日: 2026-12-27）。要項PDF: 今回は取得していない",
+    "自動取得（通常のHTTP取得）: このツールが公式ページ（https://www.h-ta.jp/tournament.html）を取得して解析しました（取得日: 2026-12-28）。要項PDF: 今回は取得していない",
     "申込締切 2026-12-04 18:00（年は要項の開催日の年から決定。曜日で検算一致）",
     "前回成功値を保持（stale。2026-12-27以降）: 取得計画の対象外のため今回は要項PDFを再確認していません（終了済み大会など）。同一大会・同一要項の前回確認値です。保持している値の出所: 自動取得（取得日 2026-11-02）",
     "要項PDFの会場の表記: 浜松新電力テニスコート（表の開催場所: 浜松新電力(花川運動公園)テニスコート）",
     "要項PDFの確認日: 2026-11-02（要項PDFの文字情報を読み取り。大会の開催日が表の開催予定日と一致）"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "fee_text": "4,500円 ※お釣りのないようにご準備お願いします",
    "related_links": [],
    "acquisition": {
@@ -5692,9 +5692,9 @@
     "申込締切・参加資格・参加費は、要項PDFから取得できていません（未取得・要確認）"
    ],
    "notes": [
-    "自動取得（通常のHTTP取得）: このツールが公式ページ（https://www.h-ta.jp/tournament.html）を取得して解析しました（取得日: 2026-12-27）。要項PDF: 取得成功・解析未取得"
+    "自動取得（通常のHTTP取得）: このツールが公式ページ（https://www.h-ta.jp/tournament.html）を取得して解析しました（取得日: 2026-12-28）。要項PDF: 取得成功・解析未取得"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "fee_text": null,
    "related_links": [],
    "acquisition": {
@@ -5790,9 +5790,9 @@
     "申込締切・参加資格・参加費は、要項PDFから取得できていません（未取得・要確認）"
    ],
    "notes": [
-    "自動取得（通常のHTTP取得）: このツールが公式ページ（https://www.h-ta.jp/tournament.html）を取得して解析しました（取得日: 2026-12-27）。要項PDF: 取得成功・解析未取得"
+    "自動取得（通常のHTTP取得）: このツールが公式ページ（https://www.h-ta.jp/tournament.html）を取得して解析しました（取得日: 2026-12-28）。要項PDF: 取得成功・解析未取得"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "fee_text": null,
    "related_links": [],
    "acquisition": {
@@ -5882,11 +5882,11 @@
     "申込締切・参加資格・参加費は、要項PDFから取得できていません（未取得・要確認）"
    ],
    "notes": [
-    "自動取得（通常のHTTP取得）: このツールが公式ページ（https://www.h-ta.jp/tournament.html）を取得して解析しました（取得日: 2026-12-27）。要項PDF: 要項PDFのリンクなし",
+    "自動取得（通常のHTTP取得）: このツールが公式ページ（https://www.h-ta.jp/tournament.html）を取得して解析しました（取得日: 2026-12-28）。要項PDF: 要項PDFのリンクなし",
     "要項PDF・申込用紙のURLは取得できていません",
     "今回未取得のため前回値を保持: entry_url, guideline_url"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "fee_text": null,
    "related_links": [
     {
@@ -7645,7 +7645,7 @@
    "notes": [
     "公式の年度別大会一覧を自動取得。申込締切は申込期間の最終日（時刻未取得）。要項PDF本文・会場・参加資格・参加費は未解析です"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -7731,7 +7731,7 @@
    "notes": [
     "公式の年度別大会一覧を自動取得。申込締切は申込期間の最終日（時刻未取得）。要項PDF本文・会場・参加資格・参加費は未解析です"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -7810,7 +7810,7 @@
    "notes": [
     "公式の年度別大会一覧を自動取得。申込締切は申込期間の最終日（時刻未取得）。要項PDF本文・会場・参加資格・参加費は未解析です"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -7889,7 +7889,7 @@
    "notes": [
     "公式の年度別大会一覧を自動取得。申込締切は申込期間の最終日（時刻未取得）。要項PDF本文・会場・参加資格・参加費は未解析です"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -7968,7 +7968,7 @@
    "notes": [
     "公式の年度別大会一覧を自動取得。申込締切は申込期間の最終日（時刻未取得）。要項PDF本文・会場・参加資格・参加費は未解析です"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -8063,7 +8063,7 @@
     "公式の年度別大会一覧を自動取得。申込締切は申込期間の最終日（時刻未取得）。要項PDF本文・会場・参加資格・参加費は未解析です",
     "今回未取得のため前回値を保持: eligibility_text, eligibility_status, eligibility_note, classification_basis.eligibility, venue, fee_text, eligibility_text, eligibility_status, eligibility_note, audience_types"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -8167,7 +8167,7 @@
     "公式の年度別大会一覧を自動取得。申込締切は申込期間の最終日（時刻未取得）。要項PDF本文・会場・参加資格・参加費は未解析です",
     "今回未取得のため前回値を保持: eligibility_text, eligibility_status, eligibility_note, classification_basis.eligibility, venue, fee_text, entry_url, eligibility_text, eligibility_status, eligibility_note, audience_types"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -8246,16 +8246,16 @@
    ],
    "warnings": [],
    "notes": [
-    "要項PDFの確認日: 2026-12-27"
+    "要項PDFの確認日: 2026-12-28"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
     "pdf_state": "parsed_details",
     "guideline_url": "https://www.toyota-ta.jp/wp-content/files/kyougi/taikai/kaisai/2026_NewYear_k.pdf",
     "pdf_sha256": "68dbf25a2ada9ae9190b04b88b3d92319eb71d4fb6f29aac1e1e7675f0d51503",
-    "confirmed_on": "2026-12-27"
+    "confirmed_on": "2026-12-28"
    },
    "fee_text": "1チーム : 6,500円"
   },
@@ -8332,7 +8332,7 @@
     "公式大会表の種目: 男女一般S",
     "会場・参加費・申込締切は未取得。要項PDF本文は未解析です"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -8420,7 +8420,7 @@
     "公式大会表の種目: 女子D(C・D)",
     "会場・参加費・申込締切は未取得。要項PDF本文は未解析です"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -8508,7 +8508,7 @@
     "公式大会表の種目: 女子D(A・B・C)",
     "会場・参加費・申込締切は未取得。要項PDF本文は未解析です"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -8588,7 +8588,7 @@
     "公式大会表の種目: 男女チャレンジャーS",
     "会場・参加費・申込締切は未取得。要項PDF本文は未解析です"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -8668,7 +8668,7 @@
     "公式大会表の種目: 男女一般D,男女チャレンジャーD",
     "会場・参加費・申込締切は未取得。要項PDF本文は未解析です"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -8756,7 +8756,7 @@
     "公式大会表の種目: 男子ベテランD(100・120歳以上)女子ベテランD(90・110歳以上)",
     "会場・参加費・申込締切は未取得。要項PDF本文は未解析です"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -8844,7 +8844,7 @@
     "公式大会表の種目: ミックスD(一般・50歳以上)",
     "会場・参加費・申込締切は未取得。要項PDF本文は未解析です"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -8933,7 +8933,7 @@
     "会場・参加費・申込締切は未取得。要項PDF本文は未解析です",
     "今回未取得のため前回値を保持: deadline_text, deadline_date, venue, fee_text, eligibility_text, eligibility_status, eligibility_note, audience_types"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -9024,7 +9024,7 @@
     "会場・参加費・申込締切は未取得。要項PDF本文は未解析です",
     "今回未取得のため前回値を保持: deadline_text, deadline_date, venue, fee_text, eligibility_text, eligibility_status, eligibility_note, audience_types"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -9107,7 +9107,7 @@
     "会場・参加費・申込締切は未取得。要項PDF本文は未解析です",
     "今回未取得のため前回値を保持: deadline_text, deadline_date, venue, fee_text, eligibility_text, eligibility_status, eligibility_note, audience_types"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -9201,7 +9201,7 @@
     "要確認: 要項本文の開催年が公式一覧と不一致。開催日は一覧を採用し、要項の訂正を要確認",
     "今回未取得のため前回値を保持: deadline_text, deadline_date, venue, fee_text, eligibility_text, eligibility_status, eligibility_note, audience_types"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -9295,7 +9295,7 @@
     "要確認: 要項の申込締切は日付・曜日の整合を確認できません。締切は公式へ要確認",
     "今回未取得のため前回値を保持: deadline_text, venue, fee_text, eligibility_text, eligibility_status, eligibility_note, audience_types"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -9381,7 +9381,7 @@
     "要確認: 要項の申込締切は日付・曜日の整合を確認できません。締切は公式へ要確認",
     "今回未取得のため前回値を保持: deadline_text, venue, fee_text, eligibility_text, eligibility_status, eligibility_note, audience_types"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -9467,7 +9467,7 @@
     "要確認: 要項本文の開催年が公式一覧と不一致。開催日は一覧を採用し、要項の訂正を要確認",
     "今回未取得のため前回値を保持: deadline_text, deadline_date, venue, fee_text, eligibility_text, eligibility_status, eligibility_note, audience_types"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -9555,7 +9555,7 @@
     "要確認: 要項の申込締切は日付・曜日の整合を確認できません。締切は公式へ要確認",
     "今回未取得のため前回値を保持: deadline_text, venue, fee_text, eligibility_text, eligibility_status, eligibility_note, audience_types"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
@@ -9635,16 +9635,16 @@
    "warnings": [],
    "notes": [
     "公式大会表の種目: 男女ベテランS(45・55・65歳以上)",
-    "要項PDFの確認日: 2026-12-27"
+    "要項PDFの確認日: 2026-12-28"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "acquisition": {
     "method": "http",
     "auto_fetch": true,
     "pdf_state": "parsed_details",
     "guideline_url": "http://anjo-tennis.net/wp/wp-content/uploads/2026/11/%E3%80%90%E8%A6%81%E9%A0%85%E3%80%9120270130%E5%AE%89%E5%9F%8E%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%82%B7%E3%83%B3%E3%82%B0%E3%83%AB%E3%82%B9%EF%BC%88%E3%83%99%E3%83%86%E3%83%A9%E3%83%B3%EF%BC%89.pdf",
     "pdf_sha256": "27b0cea85a9a737d0c2e3136105e5e9929f357c2dcfb87fdd98fc4fb4ffa1567",
-    "confirmed_on": "2026-12-27"
+    "confirmed_on": "2026-12-28"
    },
    "fee_text": "協会員2,000円 非協会員3,000円 / ※コンソレーションが開催できなかった場合は、上記金額を半額とさせていただきます"
   },
@@ -10567,7 +10567,7 @@
    "notes": [
     "公式ページ内の大会案内から取得。申込欄は受付開始の案内で、締切日は未掲載です"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "fee_text": "1組2,000円(最低4試合) 開催日2週間前よりキャンセル料(参加費全額)が発生しますが、 代わりの参加者の応募が有れば必要ありません。",
    "acquisition": {
     "method": "http",
@@ -10647,7 +10647,7 @@
    "notes": [
     "開催予定日のみ公表。会場・参加費・申込開始・締切と大会ごとの詳細条件は未掲載です"
    ],
-   "source_snapshot_date": "2026-12-27",
+   "source_snapshot_date": "2026-12-28",
    "fee_text": null,
    "acquisition": {
     "method": "http",
@@ -10761,13 +10761,13 @@
   "sources": {
    "aichi_tennis_association": {
     "status": "ok",
-    "data_as_of": "2026-12-27",
+    "data_as_of": "2026-12-28",
     "consecutive_failures": 0,
     "last_failure": null
    },
    "toyohashi_tennis_association": {
     "status": "ok",
-    "data_as_of": "2026-12-27",
+    "data_as_of": "2026-12-28",
     "consecutive_failures": 0,
     "last_failure": {
      "date": "2026-11-02",
@@ -10784,16 +10784,16 @@
    "toyokawa_tennis_association": {
     "status": "stale",
     "data_as_of": "2026-11-02",
-    "consecutive_failures": 2,
+    "consecutive_failures": 3,
     "last_failure": {
-     "date": "2026-12-27",
+     "date": "2026-12-28",
      "stage": "parse",
      "summary": "豊川: 大会の見出しが1件も見つかりません（ページの構造が変わった可能性）"
     }
    },
    "hamamatsu_tennis_association": {
     "status": "ok",
-    "data_as_of": "2026-12-27",
+    "data_as_of": "2026-12-28",
     "consecutive_failures": 0,
     "last_failure": {
      "date": "2026-12-27",
@@ -10809,13 +10809,13 @@
    },
    "toyota_tennis_association": {
     "status": "ok",
-    "data_as_of": "2026-12-27",
+    "data_as_of": "2026-12-28",
     "consecutive_failures": 0,
     "last_failure": null
    },
    "anjo_tennis_association": {
     "status": "ok",
-    "data_as_of": "2026-12-27",
+    "data_as_of": "2026-12-28",
     "consecutive_failures": 0,
     "last_failure": {
      "date": "2026-11-02",
@@ -10831,7 +10831,7 @@
    },
    "nagoya_tennis_association": {
     "status": "ok",
-    "data_as_of": "2026-12-27",
+    "data_as_of": "2026-12-28",
     "consecutive_failures": 0,
     "last_failure": null
    }
