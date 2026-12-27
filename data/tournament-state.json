@@ -109,7 +109,7 @@
    "source_id": "aichi_tennis_association",
    "first_seen_at": "2026-10-09",
    "last_seen_at": "2026-11-02",
-   "missed_runs": 1
+   "missed_runs": 2
   },
   "aichi-2026-e77453b4": {
    "source_id": "aichi_tennis_association",
@@ -127,7 +127,7 @@
    "source_id": "aichi_tennis_association",
    "first_seen_at": "2026-10-09",
    "last_seen_at": "2026-11-02",
-   "missed_runs": 1
+   "missed_runs": 2
   },
   "aichi-2026-8e919914": {
    "source_id": "aichi_tennis_association",
@@ -145,7 +145,7 @@
    "source_id": "aichi_tennis_association",
    "first_seen_at": "2026-10-09",
    "last_seen_at": "2026-11-02",
-   "missed_runs": 1
+   "missed_runs": 2
   },
   "aichi-2026-09cc0aca": {
    "source_id": "aichi_tennis_association",
@@ -211,7 +211,7 @@
    "source_id": "toyohashi_tennis_association",
    "first_seen_at": "2026-10-09",
    "last_seen_at": "2026-10-20",
-   "missed_runs": 1
+   "missed_runs": 2
   },
   "toyohashi-4080": {
    "source_id": "toyohashi_tennis_association",
@@ -247,19 +247,19 @@
    "source_id": "toyohashi_tennis_association",
    "first_seen_at": "2026-10-09",
    "last_seen_at": "2026-10-20",
-   "missed_runs": 1
+   "missed_runs": 2
   },
   "toyohashi-4072": {
    "source_id": "toyohashi_tennis_association",
    "first_seen_at": "2026-10-09",
    "last_seen_at": "2026-10-20",
-   "missed_runs": 1
+   "missed_runs": 2
   },
   "toyohashi-3869": {
    "source_id": "toyohashi_tennis_association",
    "first_seen_at": "2026-10-09",
    "last_seen_at": "2026-10-20",
-   "missed_runs": 1
+   "missed_runs": 2
   },
   "toyohashi-3807": {
    "source_id": "toyohashi_tennis_association",
@@ -371,31 +371,31 @@
    "source_id": "hamamatsu_tennis_association",
    "first_seen_at": "2026-10-09",
    "last_seen_at": "2026-10-20",
-   "missed_runs": 1
+   "missed_runs": 2
   },
   "hamamatsu-2026-0fc1b406": {
    "source_id": "hamamatsu_tennis_association",
    "first_seen_at": "2026-10-09",
    "last_seen_at": "2026-11-02",
-   "missed_runs": 0
+   "missed_runs": 1
   },
   "hamamatsu-2026-cf882b3f": {
    "source_id": "hamamatsu_tennis_association",
    "first_seen_at": "2026-10-09",
    "last_seen_at": "2026-11-02",
-   "missed_runs": 0
+   "missed_runs": 1
   },
   "hamamatsu-2026-dffcfec9": {
    "source_id": "hamamatsu_tennis_association",
    "first_seen_at": "2026-10-09",
    "last_seen_at": "2026-11-02",
-   "missed_runs": 0
+   "missed_runs": 1
   },
   "hamamatsu-2026-dddc3154": {
    "source_id": "hamamatsu_tennis_association",
    "first_seen_at": "2026-10-09",
    "last_seen_at": "2026-10-20",
-   "missed_runs": 1
+   "missed_runs": 2
   },
   "okazaki-2026-7d556fa6": {
    "source_id": "okazaki_tennis_association",
@@ -665,7 +665,7 @@
    "source_id": "nagoya_tennis_association",
    "first_seen_at": "2026-10-10",
    "last_seen_at": "2026-11-02",
-   "missed_runs": 1
+   "missed_runs": 2
   },
   "toyohashi-4446": {
    "source_id": "toyohashi_tennis_association",
@@ -683,24 +683,24 @@
    "source_id": "hamamatsu_tennis_association",
    "first_seen_at": "2026-10-20",
    "last_seen_at": "2026-11-02",
-   "missed_runs": 0
+   "missed_runs": 1
   },
   "hamamatsu-2026-9aea6492": {
    "source_id": "hamamatsu_tennis_association",
    "first_seen_at": "2026-10-20",
    "last_seen_at": "2026-11-02",
-   "missed_runs": 0
+   "missed_runs": 1
   },
   "hamamatsu-2027-24e1efad": {
    "source_id": "hamamatsu_tennis_association",
    "first_seen_at": "2026-10-20",
-   "last_seen_at": "2026-11-02",
+   "last_seen_at": "2026-12-27",
    "missed_runs": 0
   },
   "hamamatsu-2026-3f75e25b": {
    "source_id": "hamamatsu_tennis_association",
    "first_seen_at": "2026-10-20",
-   "last_seen_at": "2026-11-02",
+   "last_seen_at": "2026-12-27",
    "missed_runs": 0
   },
   "toyokawa-2026-957fd0b9": {
@@ -747,6 +747,18 @@
   },
   "toyohashi-4486": {
    "source_id": "toyohashi_tennis_association",
+   "first_seen_at": "2026-12-27",
+   "last_seen_at": "2026-12-27",
+   "missed_runs": 0
+  },
+  "hamamatsu-2027-9d490490": {
+   "source_id": "hamamatsu_tennis_association",
+   "first_seen_at": "2026-12-27",
+   "last_seen_at": "2026-12-27",
+   "missed_runs": 0
+  },
+  "hamamatsu-2027-0cfcdbc8": {
+   "source_id": "hamamatsu_tennis_association",
    "first_seen_at": "2026-12-27",
    "last_seen_at": "2026-12-27",
    "missed_runs": 0

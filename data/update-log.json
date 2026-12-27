@@ -423,6 +423,51 @@
    "summary": "大会情報が更新されました（3件 → 3件）",
    "records_before": 3,
    "records_after": 3
+  },
+  {
+   "at": "2026-12-27T14:25:06+09:00",
+   "source": "toyokawa_tennis_association",
+   "event": "failed",
+   "stage": "parse",
+   "summary": "豊川: 大会の見出しが1件も見つかりません（ページの構造が変わった可能性）",
+   "records_before": 9,
+   "records_after": 9
+  },
+  {
+   "at": "2026-12-27T14:25:06+09:00",
+   "source": "hamamatsu_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（9件 → 11件）",
+   "records_before": 9,
+   "records_after": 11
+  },
+  {
+   "at": "2026-12-27T14:25:06+09:00",
+   "source": "hamamatsu_tennis_association",
+   "event": "recovered",
+   "stage": null,
+   "summary": "更新に成功しました（1回連続の失敗から復旧）",
+   "records_before": 9,
+   "records_after": 11
+  },
+  {
+   "at": "2026-12-27T14:25:06+09:00",
+   "source": "toyota_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（8件 → 8件）",
+   "records_before": 8,
+   "records_after": 8
+  },
+  {
+   "at": "2026-12-27T14:25:06+09:00",
+   "source": "anjo_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（16件 → 16件）",
+   "records_before": 16,
+   "records_after": 16
   }
  ]
 }
