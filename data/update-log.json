@@ -297,6 +297,132 @@
    "summary": "大会情報が更新されました（9件 → 9件）",
    "records_before": 9,
    "records_after": 9
+  },
+  {
+   "at": "2026-12-27T14:22:00+09:00",
+   "source": "aichi_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（25件 → 28件）",
+   "records_before": 25,
+   "records_after": 28
+  },
+  {
+   "at": "2026-12-27T14:22:00+09:00",
+   "source": "toyohashi_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（22件 → 26件）",
+   "records_before": 22,
+   "records_after": 26
+  },
+  {
+   "event": "removal_pending",
+   "source": "toyohashi_tennis_association",
+   "stage": null,
+   "records_before": 22,
+   "records_after": 26,
+   "summary": "「2025-11_お楽しみ団体戦大会要項」が3回連続で見つかりません。自動では削除せず、一覧に残して確認待ちにしました",
+   "at": "2026-12-27T14:22:00+09:00"
+  },
+  {
+   "event": "removal_pending",
+   "source": "toyohashi_tennis_association",
+   "stage": null,
+   "records_before": 22,
+   "records_after": 26,
+   "summary": "「2025-10_お楽しみダブルステニストーナメント大会要項」が3回連続で見つかりません。自動では削除せず、一覧に残して確認待ちにしました",
+   "at": "2026-12-27T14:22:00+09:00"
+  },
+  {
+   "at": "2026-12-27T14:22:00+09:00",
+   "source": "toyohashi_tennis_association",
+   "event": "recovered",
+   "stage": null,
+   "summary": "更新に成功しました（1回連続の失敗から復旧）",
+   "records_before": 22,
+   "records_after": 26
+  },
+  {
+   "at": "2026-12-27T14:22:00+09:00",
+   "source": "gamagori_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（7件 → 7件）",
+   "records_before": 7,
+   "records_after": 7
+  },
+  {
+   "at": "2026-12-27T14:22:00+09:00",
+   "source": "toyokawa_tennis_association",
+   "event": "failed",
+   "stage": "parse",
+   "summary": "豊川: 大会の見出しが1件も見つかりません（ページの構造が変わった可能性）",
+   "records_before": 9,
+   "records_after": 9
+  },
+  {
+   "at": "2026-12-27T14:22:00+09:00",
+   "source": "hamamatsu_tennis_association",
+   "event": "failed",
+   "stage": "sanity",
+   "summary": "前回（9件）から大きく減りました（4件）。ページの構造変化・取得の不完全の可能性",
+   "records_before": 9,
+   "records_after": 9
+  },
+  {
+   "at": "2026-12-27T14:22:00+09:00",
+   "source": "okazaki_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（9件 → 9件）",
+   "records_before": 9,
+   "records_after": 9
+  },
+  {
+   "at": "2026-12-27T14:22:00+09:00",
+   "source": "toyota_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（8件 → 8件）",
+   "records_before": 8,
+   "records_after": 8
+  },
+  {
+   "at": "2026-12-27T14:22:00+09:00",
+   "source": "anjo_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（16件 → 16件）",
+   "records_before": 16,
+   "records_after": 16
+  },
+  {
+   "at": "2026-12-27T14:22:00+09:00",
+   "source": "anjo_tennis_association",
+   "event": "recovered",
+   "stage": null,
+   "summary": "更新に成功しました（1回連続の失敗から復旧）",
+   "records_before": 16,
+   "records_after": 16
+  },
+  {
+   "at": "2026-12-27T14:22:00+09:00",
+   "source": "kariya_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（9件 → 9件）",
+   "records_before": 9,
+   "records_after": 9
+  },
+  {
+   "at": "2026-12-27T14:22:00+09:00",
+   "source": "nagoya_tennis_association",
+   "event": "data_changed",
+   "stage": null,
+   "summary": "大会情報が更新されました（3件 → 3件）",
+   "records_before": 3,
+   "records_after": 3
   }
  ]
 }
