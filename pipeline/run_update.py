@@ -83,14 +83,37 @@ def months_before(date_str, months):
             day -= 1
 
 
-def sanity(cfg, new, prev):
+def sanity(cfg, new, prev, expected_past_rolloff=False):
     problems = []
     if len(new) < cfg.get("min_records", 1):
         problems.append("件数が少なすぎます（%d件。最小 %d件）" % (len(new), cfg.get("min_records", 1)))
-    if prev and len(new) < len(prev) * cfg.get("min_ratio", 0.5):
+    if prev and len(new) < len(prev) * cfg.get("min_ratio", 0.5) and not expected_past_rolloff:
         problems.append("前回（%d件）から大きく減りました（%d件）。ページの構造変化・取得の不完全の可能性" % (len(prev), len(new)))
     problems += validate.validate_records(new, cfg["key"])[:3]
     return problems
+
+
+def hamamatsu_past_rolloff(out, previous, today):
+    """Allow a smaller live listing only when every missing dated event is past.
+
+    All three official tables must parse, and new upcoming events must exist.
+    Missing records are still retained by merge_source; release guards stay intact.
+    """
+    page = (out.get("raw") or {}).get("page") or {}
+    if not {"guidelines", "predraw", "results"}.issubset(page.get("tables_found") or []):
+        return False
+    rows = out["records"]
+    ids = {r["id"] for r in rows}
+    missing = [r for r in previous if r["id"] not in ids]
+    if not missing:
+        return False
+    def ends(record):
+        periods = record.get("periods") or []
+        if not periods or any(not p.get("normalized") for p in periods):
+            return []
+        return [p["normalized"].split("/")[-1] for p in periods]
+    return (all(ends(r) and max(ends(r)) < today for r in missing)
+            and any(ends(r) and max(ends(r)) >= today for r in rows))
 
 
 _OPTIONAL_DETAIL_FIELDS = (
@@ -255,7 +278,10 @@ def fetch_and_build(cfg, registry, fetcher, today, now_iso, snap_date, pdf_confi
     finally:
         bt.PROVIDER = None
         bt.PREVIOUS_RECORDS = []
-    problems = sanity(cfg, out["records"], prev_recs)
+    past_rolloff = key == "hamamatsu" and hamamatsu_past_rolloff(out, prev_recs, today)
+    problems = sanity(cfg, out["records"], prev_recs, expected_past_rolloff=past_rolloff)
+    if past_rolloff and prev_recs and len(out["records"]) < len(prev_recs) * cfg.get("min_ratio", 0.5):
+        out["warnings"].append("浜松: 未掲載になった大会はすべて記録済み開催日を経過。3種類の公式表を確認できたため今回の掲載を採用し、未掲載大会の前回情報は保持します")
     if problems:
         return _fail("sanity", "；".join(problems)), plan
     return {"ok": True, "out": out}, plan
