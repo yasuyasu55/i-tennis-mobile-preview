@@ -132,8 +132,9 @@ main{padding:12px;max-width:720px;margin:auto}
 .t-fnote{font-size:0.6875rem;color:#6b7a70;margin-top:5px;line-height:1.55}
 #tSummary{scroll-margin-top:8px}
 #tSearch{scroll-margin-bottom:18px}
-.t-cover{background:#f4f7f5;border:1px solid #dbe8df;border-radius:12px;padding:9px 12px;margin-bottom:10px;font-size:0.75rem;color:#55635a;line-height:1.65}
-.t-cover b{color:#24332B}
+.t-cover{background:#f4f7f5;border:1px solid #dbe8df;border-radius:12px;margin-bottom:10px;font-size:0.75rem;color:#55635a;line-height:1.65}
+.t-cover>summary{padding:9px 12px;font-size:0.8125rem;font-weight:800;color:#34463b;cursor:pointer;min-height:24px}
+.t-cover-body{padding:0 12px 9px;overflow-wrap:anywhere}
 .t-st-ok{color:#0d5c33;font-weight:800}
 .t-st-part{color:#7a5b00;font-weight:800}
 .t-st-none{color:#a33;font-weight:800}
@@ -202,7 +203,7 @@ main{padding:12px;max-width:720px;margin:auto}
 
 <header>
   <h1>🎾 I-Tennis Mobile</h1>
-  <p style="margin:2px 0 0;font-size:0.6875rem;color:#a9d3b8">Ver.0.8.16</p>
+  <p style="margin:2px 0 0;font-size:0.6875rem;color:#a9d3b8">Ver.0.8.17</p>
   <p id="updated">読み込み中...</p>
 </header>
 
@@ -1224,7 +1225,7 @@ function tPanelHtml(data){
   return html + '</div></details>';
 }
 function tCoverageHtml(data){
-  var html = '<b>情報源の対応状況</b><br>';
+  var html = '';
   var src = tArr(data.sources);
   var snaps = [];
   for (var i = 0; i < src.length; i++) {
@@ -1584,11 +1585,11 @@ function renderTournamentData(data){
     tState = tLoadSearchPreferences(data);
     if (tState.period !== 'custom') { tApplyPreset(tState.period); }
     try { tSavedSearchSig = localStorage.getItem(SEARCH_PREFERENCES_KEY) ? tSig(tState) : null; } catch (e) { tSavedSearchSig = null; }
-    el.innerHTML = tPanelHtml(data) + tDisplaySettingsHtml() + '<div class="t-cover" id="tCoverage">' + tCoverageHtml(data) + '</div><div id="tSummary"></div><div id="tResults"></div>';
+    el.innerHTML = tPanelHtml(data) + tDisplaySettingsHtml() + '<details class="t-cover" id="tCoverage"><summary>情報源の対応状況</summary><div class="t-cover-body" id="tCoverageBody">' + tCoverageHtml(data) + '</div></details><div id="tSummary"></div><div id="tResults"></div>';
     tBindPanel();
     tSyncPanel();
   } else {
-    var cov = document.getElementById('tCoverage');
+    var cov = document.getElementById('tCoverageBody');
     if (cov) { cov.innerHTML = tCoverageHtml(data); }
   }
   tRenderResults();
@@ -1601,7 +1602,7 @@ function showTournamentLoading(){
 
 // 大会データのURLには、アプリの版を付ける（画面と大会データの版を一致させる）。
 // 旧版のService Workerは、保存済みの旧データを返すことがあるため、新しいService Workerが有効になった時に、1回だけ静かに再取得する（再読み込みはしない）
-var APP_DATA_VERSION = '0.8.16';
+var APP_DATA_VERSION = '0.8.17';
 var tDataRefreshed = false;
 function loadTournamentData(silent){
   if (!silent) { showTournamentLoading(); }

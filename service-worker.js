@@ -11,7 +11,7 @@
  */
 'use strict';
 
-var APP_VERSION = '0.8.16';
+var APP_VERSION = '0.8.17';
 var CACHE_PREFIX = 'i-tennis-mobile-shell-';
 var CACHE_NAME = CACHE_PREFIX + 'v' + APP_VERSION;
 
